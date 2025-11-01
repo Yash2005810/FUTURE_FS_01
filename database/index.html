@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
+
+  <style>
+    /* Styling for inquiry table and buttons */
+    #data-output {
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+    #data-output table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    #data-output th, #data-output td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    #data-output th {
+      background-color: #007bff;
+      color: white;
+    }
+    #checkInquiry {
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #checkInquiry:hover {
+      background-color: #0056b3;
+    }
+  </style>
+
+  <script>
+  // Function to ask password, send it securely to PHP, and fetch data
+  function checkInquiryPassword() {
+    const password = prompt("Enter password to view inquiries:");
+    if (!password) return;
+
+    const formData = new FormData();
+    formData.append("password", password);
+
+    fetch("fetch-data.php", {
+      method: "POST",
+      body: formData
+    })
+      .then(response => response.text())
+      .then(data => {
+        // Check if it’s JSON error
+        try {
+          const json = JSON.parse(data);
+          if (json.status === "error") {
+            alert(json.message);
+            return;
+          }
+        } catch (e) {
+          // Not JSON, so it's HTML table — display it
+          document.getElementById("data-output").innerHTML = data;
+        }
+      })
+      .catch(error => {
+        console.error("Error fetching data:", error);
+      });
+  }
+</script>
+
+</head>
+<body>
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="dekstop-nav">
+    <div class="logo">Yash Surana</div>
+    <div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <nav id="hamburger-nav">
+    <div class="logo">Yash Surana</div>
+    <div class="hamburger-menu">
+      <div class="hamburger-icon" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="menu-links">
+        <li><a href="#about" onclick="toggleMenu()">About</a></li>
+        <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+        <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+        <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PROFILE SECTION ===== -->
+  <section id="profile">
+    <div class="section__pic-container">
+      <img src="./assets/class.jpg" alt="Yash Surana profile picture" />
+    </div>
+    <div class="section__text">
+      <p class="section__text__p1">Hello, I'm</p>
+      <h1 class="title">Yash Surana</h1>
+      <p class="section__text__p2">Frontend Developer</p>
+      <div class="btn-container">
+        <button class="btn btn-color-2" onclick="window.open('./assets/resume-example.pdf')">Download CV</button>
+        <button class="btn btn-color-1" onclick="location.href='./#contact'">Contact Info</button>
+      </div>
+      <div id="socials-container">
+        <img src="./assets/linkedin.png" alt="My LinkedIn profile" class="icon" onclick="location.href='https://www.linkedin.com/in/yash-surana-5714452b2/'" />
+        <img src="./assets/github.png" alt="My Github profile" class="icon" onclick="location.href='https://github.com/Yash2005810'" />
+      </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#about'" />
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about">
+    <p class="section__text__p1">Get To Know More</p>
+    <h1 class="title">About Me</h1>
+    <div class="section-container">
+      <div class="section__pic-container">
+        <img src="./assets/profile.jpg" alt="Profile picture" class="about-pic" />
+      </div>
+      <div class="about-details-container">
+        <div class="about-containers">
+          <div class="details-container">
+            <img src="./assets/experience.png" alt="Experience icon" class="icon" />
+            <h3>Experience</h3>
+            <p>Fresher <br />Frontend Development</p>
+          </div>
+          <div class="details-container">
+            <img src="./assets/education.png" alt="Education icon" class="icon" />
+            <h3>Education</h3>
+            <p>BE. Bachelors of Engineering<br />Third Year Computer Engineering</p>
+          </div>
+        </div>
+        <div class="text-container">
+          <p>
+            I’m a passionate and focused person who loves turning ideas into real results.
+            I always try to learn new things and use creativity with logic in my work.
+            I believe in teamwork, growth, and always giving my best.
+          </p>
+        </div>
+      </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#experience'" />
+  </section>
+
+  <!-- ===== EXPERIENCE SECTION ===== -->
+  <section id="experience">
+    <p class="section__text__p1">Explore My</p>
+    <h1 class="title">Experience</h1>
+    <div class="experience-details-container">
+      <div class="about-containers">
+        <div class="details-container">
+          <h2 class="experience-sub-title">Frontend Development</h2>
+          <div class="article-container">
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>HTML</h3><p>Experienced</p></div></article>
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>CSS</h3><p>Experienced</p></div></article>
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>JavaScript</h3><p>Basic</p></div></article>
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>TypeScript</h3><p>Basic</p></div></article>
+          </div>
+        </div>
+        <div class="details-container">
+          <h2 class="experience-sub-title">Backend Development</h2>
+          <div class="article-container">
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>PostgreSQL</h3><p>Basic</p></div></article>
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>Node JS</h3><p>Intermediate</p></div></article>
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>Express JS</h3><p>Intermediate</p></div></article>
+            <article><img src="./assets/checkmark.png" class="icon"><div><h3>Git</h3><p>Intermediate</p></div></article>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#projects'" />
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section id="projects">
+    <p class="section__text__p1">Browse My Recent</p>
+    <h1 class="title">Projects</h1>
+    <div class="experience-details-container">
+      <div class="about-containers">
+        <div class="details-container color-container">
+          <div class="article-container">
+            <img src="./assets/WhatsApp Image 2025-11-02 at 00.33.13_ae5339c3.jpg" alt="Auditorium-Booking-System" class="project-img" />
+          </div>
+          <h2 class="experience-sub-title project-title">Auditorium Booking System</h2>
+          <div class="btn-container">
+            <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Yash2005810/Auditorium-Booking-System'">Github</button>
+            <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Live Demo</button>
+          </div>
+        </div>
+        <div class="details-container color-container">
+          <div class="article-container">
+            <img src="./assets/Screenshot 2025-11-02 004545.png" alt="Project 2" class="project-img" />
+          </div>
+          <h2 class="experience-sub-title project-title">Project Two</h2>
+          <div class="btn-container">
+            <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Github</button>
+            <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Live Demo</button>
+          </div>
+        </div>
+        <div class="details-container color-container">
+          <div class="article-container">
+            <img src="./assets/project-3.png" alt="Project 3" class="project-img" />
+          </div>
+          <h2 class="experience-sub-title project-title">Project Three</h2>
+          <div class="btn-container">
+            <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Github</button>
+            <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Live Demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#contact'" />
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <p class="section__text__p1">Get in Touch</p>
+    <h1 class="title">Contact Me</h1>
+
+    <div class="contact-info-upper-container">
+      <div class="contact-info-container">
+        <img src="./assets/email.png" class="icon contact-icon email-icon" />
+        <p><a href="mailto:yashsurana2005810@gmail.com">yashsurana2005810@gmail.com</a></p>
+      </div>
+      <div class="contact-info-container">
+        <img src="./assets/linkedin.png" class="icon contact-icon" />
+        <p><a href="https://www.linkedin.com/in/yash-surana-5714452b2/">LinkedIn</a></p>
+      </div>
+    </div>
+
+    <div class="inquiry-section">
+      <form id="contactForm" action="save_contact.php" method="POST">
+        <input type="text" name="name" id="name" placeholder="Your Name" required />
+        <input type="email" name="email" id="email" placeholder="Your Email" required />
+        <textarea name="message" id="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+
+      <button id="checkInquiry" onclick="checkInquiryPassword()">Check Inquiry</button>
+
+      <div id="data-output"></div>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <div class="nav-links-container">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p>Copyright © 2025 Yash Surana. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
